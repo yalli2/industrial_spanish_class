@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<script src="https://yalli2.github.io/site_main_control/guard.js" data-site="industrial_spanish_class" data-speak="off"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>산업 스페인어 강의실 | DAINEDU</title>
+<meta name="description" content="다인원격평생교육직업학원(DAINEDU) 산업 스페인어 공통편 63강 동영상 강의실 · 안전부터 품질·생산·설비·계약까지">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --blue:#2F6FED; --orange:#F28C28; --purple:#8A4FD8; --green:#2DB37A;
+    --ink:#1B1F2A; --sub:#5B6475; --line:#E3E7EF; --bg:#F6F8FC; --card:#FFFFFF;
+    --accent:#E8590C; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+
+  /* 상단 바 */
+  .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .top .in{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+  .dots{display:flex;gap:4px}
+  .dots i{width:9px;height:9px;border-radius:50%;display:block}
+  .brand b{letter-spacing:.14em;font-size:14px}
+  .crumb{color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crumb strong{color:var(--ink)}
+  .top .sp{flex:1}
+  .prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);white-space:nowrap}
+  .prog .bar{width:140px;height:8px;background:#EDF0F5;border-radius:99px;overflow:hidden}
+  .prog .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--accent));width:0;transition:width .4s}
+  .prog b{color:var(--ink)}
+
+  /* 레이아웃 */
+  .main{max-width:1280px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+
+  /* 플레이어 */
+  .stage{background:#0b0d12;border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:16/9;box-shadow:0 8px 30px rgba(20,30,60,.12)}
+  .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .stage .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#cfd6e4;text-align:center;padding:24px;gap:8px}
+  .stage .empty b{font-size:20px;color:#fff}
+  .nextcard{position:absolute;inset:0;background:rgba(11,13,18,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:20px;z-index:3}
+  .nextcard.show{display:flex}
+  .nextcard small{color:#aab3c5}
+  .nextcard .t{font-size:20px;font-weight:700}
+  .nextcard .cnt{font-size:44px;font-weight:800;color:var(--orange)}
+  .nextcard .row{display:flex;gap:10px}
+  .btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .btn:hover{border-color:#c9d1df}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.pri:hover{filter:brightness(1.06)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+
+  .info{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-top:14px}
+  .info .meta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-bottom:4px}
+  .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+  .info h1{font-size:23px;line-height:1.35;margin:0;letter-spacing:-.01em}
+  .info .es{color:var(--sub);font-style:italic;margin:2px 0 0;font-size:15px}
+  .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .ctrl .sp{flex:1}
+  .speeds{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+  .speeds button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font-size:13px;font-weight:600;color:var(--sub)}
+  .speeds button.on{border-color:var(--accent);color:var(--accent);background:#FFF3EB}
+  .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;user-select:none}
+  .tog input{accent-color:var(--accent);width:16px;height:16px}
+  .gosite{display:flex;align-items:center;gap:12px;margin-top:14px;padding:13px 16px;border-radius:12px;text-decoration:none;color:#fff;background:linear-gradient(100deg,#2F6FED,#8A4FD8);box-shadow:0 6px 18px rgba(47,111,237,.25);transition:transform .15s,box-shadow .15s}
+  .gosite:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(47,111,237,.32)}
+  .gosite .gi{font-size:24px;flex:none}
+  .gosite .gt{flex:1;min-width:0}
+  .gosite b{display:block;font-size:16px}
+  .gosite small{display:block;font-size:13px;opacity:.9}
+  .gosite .ga{flex:none;font-size:20px;font-weight:800}
+  .lp{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub)}
+  .lp .bar{flex:1;height:6px;background:#EDF0F5;border-radius:99px;overflow:hidden}
+  .lp .bar span{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+  .links{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .links a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;font-size:14px}
+  .links a b{display:block;font-size:15px;margin-bottom:2px}
+  .links a small{color:var(--sub)}
+  .links a:hover{border-color:#c9d1df}
+
+  /* 커리큘럼 */
+  .side{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:sticky;top:72px;max-height:calc(100vh - 92px);display:flex;flex-direction:column}
+  .side .hd{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+  .side .hd h2{font-size:17px;margin:0}
+  .side .hd p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+  .side .hd .resume{margin-top:10px;width:100%;justify-content:center}
+  .list{overflow:auto;padding:6px 0}
+  .sec{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em;padding:12px 18px 6px}
+  .it{display:flex;gap:12px;align-items:center;padding:10px 18px;cursor:pointer;border-left:3px solid transparent;width:100%;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;color:inherit}
+  .it:hover{background:#F8FAFD}
+  .it.cur{background:#FFF6EF;border-left-color:var(--accent)}
+  .it .no{flex:none;width:42px;height:34px;border-radius:10px;color:#fff;font-weight:800;font-size:13px;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+  .it .tx{flex:1;min-width:0}
+  .it .tt{font-size:14.5px;font-weight:600;line-height:1.35;display:block}
+  .it .sb{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px;margin-top:3px}
+  .it .mini{flex:1;max-width:90px;height:4px;background:#EDF0F5;border-radius:99px;overflow:hidden}
+  .it .mini span{display:block;height:100%;background:var(--green)}
+  .it .st{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #D5DBE6;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+  .it.done .st{background:var(--green);border-color:var(--green)}
+  .it.cur .st{border-color:var(--accent)}
+  .it.cur.done .st{background:var(--green);border-color:var(--green)}
+  .it.na{opacity:.5}
+
+  .foot{max-width:1280px;margin:0 auto;padding:6px 20px 40px;color:var(--sub);font-size:12.5px}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#1B1F2A;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:980px){
+    .main{grid-template-columns:1fr}
+    .side{position:static;max-height:none}
+    .list{max-height:none}
+    .prog .bar{width:80px}
+  }
+  @media (max-width:640px){
+    .main{padding:0 0 20px;gap:12px}
+    .stage{border-radius:0}
+    .info,.side{border-radius:0;border-left:0;border-right:0;margin-top:0}
+    .links{padding:0 12px;grid-template-columns:1fr}
+    .crumb{display:none}
+    .info h1{font-size:19px}
+    .ctrl .btn{padding:8px 11px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./" aria-label="DAINEDU">
+      <span class="dots"><i style="background:var(--blue)"></i><i style="background:var(--orange)"></i><i style="background:var(--purple)"></i><i style="background:var(--green)"></i></span>
+      <b>DAINEDU</b>
+    </a>
+    <div class="crumb">내 강의실 › <strong>산업 스페인어 공통편 (63강)</strong></div>
+    <div class="sp"></div>
+    <div class="prog" title="수강 진도">
+      <span>진도 <b id="pDone">0</b>/63</span>
+      <div class="bar"><span id="pBar"></span></div>
+      <b id="pPct">0%</b>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section>
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><b>강의를 불러오는 중…</b></div>
+      <div class="nextcard" id="nextcard">
+        <small>강의가 끝났어요 · 다음 강의</small>
+        <div class="t" id="ncTitle"></div>
+        <div class="cnt" id="ncCnt">5</div>
+        <div class="row">
+          <button class="btn pri" id="ncGo">바로 보기 ▶</button>
+          <button class="btn ghost" id="ncStop">취소</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="meta"><span class="chip" id="chip">1-1강</span><span id="dur"></span><span id="stat"></span></div>
+      <h1 id="title">산업 스페인어 공통편</h1>
+      <p class="es" id="es"></p>
+      <div class="lp"><span>이 강의 진도</span><div class="bar"><span id="lpBar"></span></div><b id="lpPct">0%</b></div>
+      <div class="ctrl">
+        <button class="btn" id="prev">◀ 이전 강의</button>
+        <button class="btn pri" id="next">다음 강의 ▶</button>
+        <div class="sp"></div>
+        <div class="speeds" id="speeds">배속</div>
+        <label class="tog"><input type="checkbox" id="auto" checked> 다음 강의 자동 재생</label>
+      </div>
+    </div>
+
+    <div class="links">
+      <a href="mailto:admin@dainedu.net?subject=%EC%82%B0%EC%97%85%20%EC%8A%A4%ED%8E%98%EC%9D%B8%EC%96%B4%20%EA%B0%95%EC%9D%98%20%EC%A7%88%EB%AC%B8"><b>✉️ 질문하기</b><small>admin@dainedu.net</small></a>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="hd">
+      <h2>커리큘럼</h2>
+      <p>다섯 과목과 부록 · 63강 · 총 <span id="total"></span></p>
+      <button class="btn pri resume" id="resume" hidden>이어보기</button>
+    </div>
+    <nav class="list" id="list" aria-label="강의 목록"></nav>
+  </aside>
+</main>
+
+<div class="foot">다인원격평생교육직업학원 · DAINEDU · 031-429-0701 · admin@dainedu.net<br>강의 영상의 무단 복제·배포를 금합니다. 진도는 이 기기의 브라우저에 저장됩니다.</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://embed.cloudflarestream.com/embed/sdk.latest.js"></script>
+<script>
+/* ============ 설정: Cloudflare Stream ============ */
+const CF = {
+  customer: '9this6ij50hyju22',   // customer-XXXX.cloudflarestream.com 의 XXXX
+  // 1~63 순서(1과목 1강 = 1)대로 영상 ID (32자리)
+  uids: {
+    1:'a9aba5496dd777ddd20c9661767a21dc'
+  }
+};
+
+/* ============ 강의 목록 ============ */
+const L = [
+ [1,"1-1","개인보호구 ① 안전모부터 안전화까지","El casco, las gafas y los guantes","#c8553d",769],
+ [2,"1-2","개인보호구 ② 안전대·귀마개·마스크","El arnés, los tapones y la mascarilla","#c8553d",743],
+ [3,"1-3","위험과 사고","Riesgos y accidentes","#c8553d",745],
+ [4,"1-4","비상시설과 대피","Emergencia y evacuación","#c8553d",750],
+ [5,"1-5","작업허가와 위험작업","Permisos y trabajos peligrosos","#c8553d",789],
+ [6,"1-6","현장 표현 ① 안전 수칙 지시하기","Dar instrucciones de seguridad","#c8553d",764],
+ [7,"1-7","현장 표현 ② 점검과 사고 대응","Revisar y responder","#c8553d",760],
+ [8,"1-8","지시할 때 쓰는 usted 명령형","Use, no toque, póngase","#c8553d",747],
+ [9,"1-9","의무와 금지 말하기","Es obligatorio, está prohibido","#c8553d",762],
+ [10,"1-10","대화문: 아침 안전조회","La charla de seguridad","#c8553d",738],
+ [11,"1-11","안전 단원 연습문제","Ejercicios de seguridad","#c8553d",735],
+ [12,"1-12","롤플레이: 신규 작업자 안전교육","Explicar las reglas de seguridad","#c8553d",731],
+ [13,"2-1","품질관리와 검사","Control de calidad e inspección","#2F6FED",717],
+ [14,"2-2","불량과 부적합 처리","Defectos y no conformidades","#2F6FED",679],
+ [15,"2-3","규격과 측정 공구","Especificaciones y medición","#2F6FED",665],
+ [16,"2-4","원인 분석과 시정조치","Causa raíz y acción correctiva","#2F6FED",706],
+ [17,"2-5","외관 불량 여섯 가지","Defectos visuales","#2F6FED",687],
+ [18,"2-6","현장 표현 ① 측정 결과 말하기","Informar las mediciones","#2F6FED",722],
+ [19,"2-7","현장 표현 ② 불량 보고와 조치","Reportar defectos","#2F6FED",715],
+ [20,"2-8","ser와 estar로 검사 결과 말하기","Es de aluminio, está rechazado","#2F6FED",712],
+ [21,"2-9","수치와 공차 읽기","Leer medidas y tolerancias","#2F6FED",759],
+ [22,"2-10","대화문: 불량 발견","Un problema en el lote 25","#2F6FED",741],
+ [23,"2-11","품질 단원 연습문제","Ejercicios de calidad","#2F6FED",683],
+ [24,"2-12","롤플레이: 불량 보고하기","Reportar un defecto al jefe","#2F6FED",733],
+ [25,"3-1","공장과 사람들","La planta y su gente","#25897d",735],
+ [26,"3-2","생산계획과 목표","El plan y la meta","#25897d",724],
+ [27,"3-3","라인 흐름과 정지","El flujo y el paro de línea","#25897d",678],
+ [28,"3-4","원자재와 재고","Materia prima e inventario","#25897d",721],
+ [29,"3-5","주문·조립·포장·출하","Pedido, ensamble y entrega","#25897d",682],
+ [30,"3-6","현장 표현 ① 생산 실적과 목표","Informar la producción","#25897d",737],
+ [31,"3-7","현장 표현 ② 지연과 출하","Retrasos y entregas","#25897d",688],
+ [32,"3-8","단순과거로 실적 보고하기","Produjimos, llegó, estuvo","#25897d",727],
+ [33,"3-9","ir a로 계획 말하기","Vamos a hacer horas extra","#25897d",670],
+ [34,"3-10","대화문: 아침 생산 회의","La reunión de producción","#25897d",691],
+ [35,"3-11","생산 단원 연습문제","Ejercicios de producción","#25897d",723],
+ [36,"3-12","롤플레이: 생산 실적 보고","Informar los resultados de ayer","#25897d",689],
+ [37,"4-1","정비 종류와 고장 증상","Mantenimiento y fallas","#B7791F",796],
+ [38,"4-2","공구와 예비부품","Herramientas y repuestos","#B7791F",708],
+ [39,"4-3","기계 부품: 베어링에서 밸브까지","Las partes de la máquina","#B7791F",756],
+ [40,"4-4","센서·제어반·비상정지","Sensores y tablero de control","#B7791F",738],
+ [41,"4-5","정비 동사: 조이고 풀고 교체하기","Apretar, ajustar, cambiar","#B7791F",711],
+ [42,"4-6","현장 표현 ① 고장 증상 설명","Explicar la falla","#B7791F",708],
+ [43,"4-7","현장 표현 ② 수리 요청과 완료","Pedir y terminar la reparación","#B7791F",736],
+ [44,"4-8","고장을 말하는 se","Se rompió, se aflojaron","#B7791F",701],
+ [45,"4-9","지금 상태: estar + 과거분사","Está apagado, está reparada","#B7791F",704],
+ [46,"4-10","대화문: 설비 고장","La máquina 3 no arranca","#B7791F",714],
+ [47,"4-11","설비 단원 연습문제","Ejercicios de mantenimiento","#B7791F",676],
+ [48,"4-12","롤플레이: 정비팀에 전화하기","Llamar a mantenimiento","#B7791F",684],
+ [49,"5-1","계약과 견적","Contrato y cotización","#8A4FD8",835],
+ [50,"5-2","가격과 결제 조건","Precio y condiciones de pago","#8A4FD8",773],
+ [51,"5-3","운송·통관·관세","Envío, aduana y aranceles","#8A4FD8",748],
+ [52,"5-4","급여·근로시간·휴가","Sueldo, jornada y vacaciones","#8A4FD8",802],
+ [53,"5-5","노조·파업·해고·퇴직 정산","Sindicato, despido y finiquito","#8A4FD8",781],
+ [54,"5-6","현장 표현 ① 견적·납기·결제","Cotización, plazo y pago","#8A4FD8",746],
+ [55,"5-7","현장 표현 ② 통관·계약·노무","Aduana, contrato y personal","#8A4FD8",740],
+ [56,"5-8","공손하게 요청하기","¿Podría...?, Quisiera...","#8A4FD8",755],
+ [57,"5-9","날짜와 금액 읽기","Leer fechas y precios","#8A4FD8",0],
+ [58,"5-10","대화문: 공급업체와 가격 협의","Negociar el precio","#8A4FD8",0],
+ [59,"5-11","계약·노무 단원 연습문제","Ejercicios de contratos","#8A4FD8",0],
+ [60,"5-12","롤플레이: 견적 요청 전화","Pedir una cotización por teléfono","#8A4FD8",0],
+ [61,"부록 1","큰 수 읽기","Los números grandes","#5B6475",0],
+ [62,"부록 2","단위 읽기","Las unidades","#5B6475",0],
+ [63,"부록 3","현장 약어","Siglas y abreviaturas","#5B6475",0]
+].map(([n,c,t,es,col,d])=>({n,c,t,es,col,d})).map(x=>({...x,c:x.col,code:x.c}));
+const SECTIONS = {"1": "1과목 · 산업안전·보건", "13": "2과목 · 품질관리·검사", "25": "3과목 · 생산·공정관리", "37": "4과목 · 설비 유지보수", "49": "5과목 · 계약·무역·노무", "61": "부록"};
+const FIRST = 1, LAST = 63;
+const X = (n) => L[n - 1];
+const lab = (n) => X(n).code + '강';
+const pad = (n) => String(n).padStart(2, '0');
+
+/* ============ 저장소 ============ */
+const KEY = 'industrial_spanish_class_v1';
+const store = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+store.p = store.p || {};            // n -> {pos, max, done}
+store.speed = store.speed || 1;
+store.auto = store.auto !== false;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+/* ============ 도우미 ============ */
+const $ = (s) => document.querySelector(s);
+const fmt = (s) => { s = Math.round(s); const m = Math.floor(s / 60), r = s % 60; return m + '분' + (r ? ' ' + r + '초' : ''); };
+const fmtClock = (s) => { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const pctOf = (n) => { const p = store.p[n]; if (!p) return 0; if (p.done) return 100; return Math.min(99, Math.round((p.max || 0) / X(n).d * 100)); };
+let toastT; const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); };
+const hasVideo = (n) => !!(CF.customer && CF.uids[n]);
+
+/* ============ 목록 ============ */
+function renderList() {
+  const box = $('#list'); box.innerHTML = '';
+  L.forEach((x) => {
+    if (SECTIONS[x.n]) { const s = document.createElement('div'); s.className = 'sec'; s.textContent = SECTIONS[x.n]; box.appendChild(s); }
+    const pc = pctOf(x.n), done = !!(store.p[x.n] && store.p[x.n].done);
+    const b = document.createElement('button');
+    b.className = 'it' + (x.n === cur ? ' cur' : '') + (done ? ' done' : '') + (hasVideo(x.n) ? '' : ' na');
+    b.dataset.n = x.n;
+    b.innerHTML = `<span class="no" style="background:${x.c}">${x.code}</span>
+      <span class="tx"><span class="tt"></span>
+        <span class="sb"><span>${fmtClock(x.d)}</span>${pc > 0 && !done ? `<span class="mini"><span style="width:${pc}%"></span></span><span>${pc}%</span>` : ''}${done ? '<span>수강 완료</span>' : ''}${hasVideo(x.n) ? '' : '<span>준비 중</span>'}</span></span>
+      <span class="st">${done ? '✓' : ''}</span>`;
+    b.querySelector('.tt').textContent = x.t;
+    b.onclick = () => go(x.n, true);
+    box.appendChild(b);
+  });
+  const doneN = L.filter((x) => store.p[x.n] && store.p[x.n].done).length;
+  $('#pDone').textContent = doneN;
+  const overall = Math.round(L.reduce((a, x) => a + pctOf(x.n), 0) / L.length);
+  $('#pPct').textContent = overall + '%';
+  $('#pBar').style.width = overall + '%';
+}
+
+/* ============ 플레이어 ============ */
+let cur = 0, player = null, lastSaved = 0, ncTimer = null;
+
+function go(n, play) {
+  n = Math.max(FIRST, Math.min(LAST, n));
+  cur = n; store.last = n; save();
+  hideNext();
+  const x = X(n);
+  history.replaceState(null, '', '#' + n);
+  document.title = `${lab(n)} ${x.t} | 산업 스페인어 강의실`;
+  $('#chip').textContent = lab(n); $('#chip').style.background = x.c;
+  $('#dur').textContent = '· ' + fmt(x.d);
+  $('#title').textContent = x.t; $('#es').textContent = x.es;
+  $('#prev').disabled = n === FIRST;
+  $('#next').disabled = n === LAST;
+  $('#next').textContent = n === LAST ? '마지막 강의' : '다음 강의 ▶';
+  updLecture();
+  renderList();
+  const it = document.querySelector(`.it[data-n="${n}"]`);
+  if (it && window.innerWidth > 980) it.scrollIntoView({ block: 'nearest' });
+
+  const stage = $('#stage');
+  stage.querySelectorAll('iframe').forEach((f) => f.remove());
+  player = null;
+  if (!hasVideo(n)) {
+    $('#empty').innerHTML = '<b>강의 영상 준비 중입니다</b><span>곧 열릴 예정이에요. 다른 강의를 먼저 들어 보세요.</span>';
+    $('#empty').style.display = 'flex';
+    return;
+  }
+  $('#empty').style.display = 'none';
+  const p = store.p[n] || {};
+  const start = p.pos && !p.done && p.pos < x.d - 15 ? Math.max(0, Math.floor(p.pos) - 3) : 0;
+  const base = `https://customer-${CF.customer}.cloudflarestream.com/${CF.uids[n]}`;
+  const q = new URLSearchParams({ preload: 'auto', letterboxColor: 'transparent', primaryColor: '#E8590C',
+    poster: base + '/thumbnails/thumbnail.jpg?time=3s&height=720' });
+  if (start) q.set('startTime', start + 's');
+  if (play) q.set('autoplay', 'true');
+  const f = document.createElement('iframe');
+  f.src = `${base}/iframe?${q}`;
+  f.allow = 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.title = `${lab(n)} ${x.t}`;
+  stage.prepend(f);
+  if (start) toast(`지난번에 보던 ${fmtClock(start)}부터 이어서 재생해요`);
+  try {
+    player = Stream(f);
+    player.addEventListener('loadedmetadata', () => { try { player.playbackRate = store.speed; } catch (e) {} });
+    player.addEventListener('play', () => { try { if (player.playbackRate !== store.speed) player.playbackRate = store.speed; } catch (e) {} });
+    player.addEventListener('timeupdate', onTime);
+    player.addEventListener('pause', () => persist(true));
+    player.addEventListener('ended', onEnded);
+  } catch (e) { /* SDK 없이도 재생은 됨 */ }
+}
+
+function onTime() {
+  if (!player) return;
+  const t = player.currentTime || 0, d = player.duration || X(cur).d;
+  const p = store.p[cur] = store.p[cur] || {};
+  p.pos = t;
+  if (t > (p.max || 0) && t - (p.max || 0) < 30) p.max = t;           // 건너뛴 구간은 진도에 넣지 않음
+  else if (!p.max && t < 30) p.max = t;
+  if (!p.done && (p.max || 0) >= d * 0.9) { p.done = true; persist(true); renderList(); toast(`${lab(cur)} 수강 완료! 🎉`); }
+  updLecture();
+  if (Date.now() - lastSaved > 5000) persist(false);
+}
+function persist(force) { lastSaved = Date.now(); save(); if (force) renderList(); }
+function updLecture() {
+  const pc = pctOf(cur);
+  $('#lpBar').style.width = pc + '%'; $('#lpPct').textContent = pc + '%';
+  $('#stat').textContent = store.p[cur] && store.p[cur].done ? '· ✓ 수강 완료' : '';
+}
+function onEnded() {
+  const p = store.p[cur] = store.p[cur] || {};
+  if (!p.done) { p.done = true; toast(`${lab(cur)} 수강 완료! 🎉`); }
+  p.pos = 0; persist(true); updLecture();
+  if (cur < LAST && store.auto) showNext();
+  else if (cur === LAST) toast('산업 스페인어 63강을 모두 들으셨어요. ¡Buen trabajo!');
+}
+function showNext() {
+  const nx = X(cur + 1); let c = 5;
+  $('#ncTitle').textContent = `${lab(nx.n)} ${nx.t}`; $('#ncCnt').textContent = c;
+  $('#nextcard').classList.add('show');
+  ncTimer = setInterval(() => { c--; $('#ncCnt').textContent = c; if (c <= 0) { hideNext(); go(cur + 1, true); } }, 1000);
+}
+function hideNext() { clearInterval(ncTimer); $('#nextcard').classList.remove('show'); }
+
+/* ============ 조작 ============ */
+$('#prev').onclick = () => go(cur - 1, true);
+$('#next').onclick = () => go(cur + 1, true);
+$('#ncGo').onclick = () => { hideNext(); go(cur + 1, true); };
+$('#ncStop').onclick = hideNext;
+$('#auto').checked = store.auto;
+$('#auto').onchange = (e) => { store.auto = e.target.checked; save(); };
+[0.8, 1, 1.2, 1.5, 2].forEach((s) => {
+  const b = document.createElement('button'); b.textContent = s + 'x'; b.className = s === store.speed ? 'on' : '';
+  b.onclick = () => { store.speed = s; save(); document.querySelectorAll('#speeds button').forEach((o) => o.classList.toggle('on', o === b)); try { if (player) player.playbackRate = s; } catch (e) {} toast(`배속 ${s}x`); };
+  $('#speeds').appendChild(b);
+});
+$('#total').textContent = (() => { const s = L.reduce((a, x) => a + x.d, 0); return Math.floor(s / 3600) + '시간 ' + Math.round(s % 3600 / 60) + '분'; })();
+window.addEventListener('beforeunload', () => save());
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+
+/* ============ 시작 ============ */
+(() => {
+  const h = parseInt(location.hash.slice(1), 10);
+  const ok = (v) => Number.isInteger(v) && v >= FIRST && v <= LAST;
+  const start = ok(h) ? h : (ok(store.last) ? store.last : FIRST);
+  if (ok(store.last) && store.last > FIRST && !ok(h)) {
+    const r = $('#resume'); r.hidden = false; r.textContent = `▶ ${lab(store.last)} 이어보기`;
+    r.onclick = () => go(store.last, true);
+  }
+  go(start, false);
+})();
+</script>
+</body>
+</html>
