@@ -204,7 +204,8 @@ const CF = {
   customer: '9this6ij50hyju22',   // customer-XXXX.cloudflarestream.com 의 XXXX
   // 1~63 순서(1과목 1강 = 1)대로 영상 ID (32자리)
   uids: {
-    1:'a9aba5496dd777ddd20c9661767a21dc'
+    1:'a9aba5496dd777ddd20c9661767a21dc',
+    2:'043c8147baff42d3d6c93654bdf3f13c'
   }
 };
 
@@ -307,7 +308,7 @@ function renderList() {
     b.dataset.n = x.n;
     b.innerHTML = `<span class="no" style="background:${x.c}">${x.code}</span>
       <span class="tx"><span class="tt"></span>
-        <span class="sb"><span>${fmtClock(x.d)}</span>${pc > 0 && !done ? `<span class="mini"><span style="width:${pc}%"></span></span><span>${pc}%</span>` : ''}${done ? '<span>수강 완료</span>' : ''}${hasVideo(x.n) ? '' : '<span>준비 중</span>'}</span></span>
+        <span class="sb">${x.d ? `<span>${fmtClock(x.d)}</span>` : ''}${pc > 0 && !done ? `<span class="mini"><span style="width:${pc}%"></span></span><span>${pc}%</span>` : ''}${done ? '<span>수강 완료</span>' : ''}${hasVideo(x.n) ? '' : '<span>준비 중</span>'}</span></span>
       <span class="st">${done ? '✓' : ''}</span>`;
     b.querySelector('.tt').textContent = x.t;
     b.onclick = () => go(x.n, true);
@@ -331,7 +332,7 @@ function go(n, play) {
   history.replaceState(null, '', '#' + n);
   document.title = `${lab(n)} ${x.t} | 산업 스페인어 강의실`;
   $('#chip').textContent = lab(n); $('#chip').style.background = x.c;
-  $('#dur').textContent = '· ' + fmt(x.d);
+  $('#dur').textContent = x.d ? '· ' + fmt(x.d) : '';
   $('#title').textContent = x.t; $('#es').textContent = x.es;
   $('#prev').disabled = n === FIRST;
   $('#next').disabled = n === LAST;
